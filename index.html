@@ -61,6 +61,12 @@
       color: var(--teal);
       font-weight: 600;
     }
+    h3 {
+      margin: 18px 0 6px;
+      font-size: 16px;
+      color: #e2edf7;
+      font-weight: 600;
+    }
     p, li {
       font-size: 15px;
       color: #cfe0ef;
@@ -76,6 +82,30 @@
       border-radius: 0 8px 8px 0;
       margin: 16px 0;
       font-size: 14.5px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 12px 0 16px;
+    }
+    .card p {
+      margin: 4px 0;
+      font-size: 14.5px;
+    }
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 13px;
     }
     footer {
       margin-top: 36px;
@@ -97,39 +127,87 @@
     <h1>《夜垒2》隐私政策</h1>
     <div class="meta">
       适用产品：《夜垒2》（Night Rampart）<br />
-      更新日期：2026 年 12 月 16 日 &nbsp;|&nbsp; 生效日期：2026 年 12 月 16 日
+      开发者：铃音工作室<br />
+      更新日期：2026 年 12 月 22 日 &nbsp;|&nbsp; 生效日期：2026 年 12 月 22 日
     </div>
 
     <div class="highlight">
-      核心说明：《夜垒2》是一款<strong>纯本地单机策略塔防游戏</strong>。本游戏不要求注册账号，不请求联网权限，也不会收集、上传或共享您的任何个人身份信息或设备数据。
+      核心说明：《夜垒2》以<strong>本地单机游玩</strong>为核心，不强制注册账号，离线即可完整游玩全部内容，不含商业广告与内购充值。仅当您主动阅读并点击“同意并继续”后，游戏才会初始化可选的 <strong>TapTap 开发者服务（TDS，中国大陆区）</strong>用于账号登录、云存档同步或排行榜功能。在您同意本政策前，游戏代码不会主动初始化 TapSDK 业务或发起登录、云存档及排行榜网络请求。
     </div>
 
-    <h2>一、 我们如何收集和使用您的信息</h2>
-    <p>在您游玩《夜垒2》的过程中：</p>
-    <ul>
-      <li><strong>不收集个人信息</strong>：我们不会收集您的姓名、手机号、邮箱、地理位置、通讯录、照片或设备唯一标识符（如 IMEI、OAID、IDFA 等）。</li>
-      <li><strong>不申请敏感权限</strong>：本游戏不申请网络访问、相机、麦克风、定位、存储读取或电话状态等敏感系统权限。</li>
-      <li><strong>无第三方数据追踪 SDK</strong>：本游戏未接入任何第三方广告联盟、行为统计分析或社交分享 SDK，不存在向第三方传输用户数据的情况。</li>
-    </ul>
+    <h2>一、 我们如何收集和使用您的个人信息</h2>
+    <p>在您游玩《夜垒2》的过程中，我们遵循合法、正当、必要和最小化原则，逐一说明所涉及的信息类型、获取方式、使用场景、使用目的与收集频次：</p>
 
-    <h2>二、 游戏数据与本地存储</h2>
-    <p>您的战役进度、无尽模式存档、工坊解锁记录、图鉴统计以及音量/画质设置等数据，均仅保存在您设备本地的应用沙盒目录中（例如本地配置文件与存档槽位）。</p>
-    <p>当您在设备中卸载本游戏或清除应用数据时，上述本地存档数据将被一并清除，我们无法在服务器侧恢复或访问这些数据。</p>
+    <h3>1. 核心本地游玩</h3>
+    <p>离线游玩无需注册账号，不会收集您的姓名、手机号、邮箱、地理位置、通讯录、照片、短信、通话记录、IMEI、IMSI、设备 MAC 地址、IDFA 或软件安装列表。</p>
 
-    <h2>三、 未成年人保护</h2>
-    <p>本游戏不收集任何用户个人信息，也不包含需要联网交互的充值或社交功能。若您是未成年人的监护人，如有任何疑问，可通过下方联系方式与我们联系。</p>
+    <h3>2. 获取 GAID（Google 广告标识符）的说明</h3>
+    <div class="card">
+      <p><strong>信息类型：</strong>GAID（Google Advertising ID，谷歌广告标识符）</p>
+      <p><strong>获取主体与方式：</strong>本游戏业务代码未接入任何广告联盟 SDK；但在 Android 运行环境中，随内置组件 <code>tap-common</code> 与 <code>tap-db</code> 通过反射或绑定 Google Play 服务（<code>AdvertisingIdClient</code> / <code>IAdvertisingIdService</code>）读取 GAID（在隐私合规检测中可能被识别为应用自身获取 GAID 的行为）。</p>
+      <p><strong>使用场景：</strong>仅在您阅读并同意本隐私政策并完成 TapSDK 初始化后，于支持 Google Play 服务（GMS）的 Android 设备上执行初始化、使用可选联网功能（TapTap 登录、云存档同步、无尽排行榜）或服务异常诊断时触发。</p>
+      <p><strong>使用目的：</strong>用于设备识别与去重、安全风控、系统兼容性保障、崩溃与服务故障排查，以及基础运行统计分析。本游戏不含商业广告，不使用 GAID 进行广告投放或广告归因。</p>
+      <p><strong>收集频次：</strong>按需在 SDK 初始化及上述服务交互时读取一次，并优先在本地缓存复用，不会在静默后台高频轮询。</p>
+    </div>
 
-    <h2>四、 隐私政策的变更</h2>
-    <p>如果未来游戏新增需要联网或涉及数据处理的功能（如云存档、排行榜或第三方服务），我们将在功能上线前更新本隐私政策，并在游戏内显著位置提示您重新阅读和确认。</p>
+    <h3>3. 获取 Android ID 的说明</h3>
+    <div class="card">
+      <p><strong>信息类型：</strong>Android ID（<code>Settings.Secure.ANDROID_ID</code>）</p>
+      <p><strong>获取主体与方式：</strong></p>
+      <ul>
+        <li><strong>TapSDK：</strong>在您同意本政策并初始化 TapSDK 后，由 TapSDK 内置组件（<code>tap-common</code> 的 <code>AndroidIDUtils</code> 及 <code>tap-db</code> 的 <code>CachedPredefinedProvider</code>）读取 Android ID，用于设备识别与去重、账号登录安全风控、系统兼容性适配、崩溃与服务故障排查，以及基础运行统计分析。收集频次为 SDK 初始化及触发联网业务时读取并缓存复用，不在静默后台高频轮询。</li>
+        <li><strong>Godot 游戏引擎本地运行时：</strong>引擎底层组件（<code>GodotIO</code>）在启动初始化本地系统接口时读取 Android ID，仅用于本地运行环境的设备标识（<code>OS.get_unique_id()</code>），本游戏业务代码不会将其上传至服务器或共享给第三方。收集频次为引擎启动时本地读取一次。</li>
+      </ul>
+    </div>
 
-    <h2>五、 联系我们</h2>
-    <p>如您对本隐私政策或游戏数据处理有任何疑问、意见或建议，请通过以下方式联系开发者：</p>
+    <h3>4. 可选 TapTap 账号与游戏进度数据（需您主动触发）</h3>
+    <div class="card">
+      <p><strong>信息类型：</strong>TapTap OpenID、TapTap UnionID、TapTap 昵称、TapTap 头像、玩家主动上传的存档快照（不包含敏感本地凭据）、无尽模式最高存活夜数。</p>
+      <p><strong>使用场景：</strong>仅在您同意本政策后主动点击 TapTap 登录、上传或下载云存档、查看或上报无尽排行榜时收集。</p>
+      <p><strong>使用目的：</strong>TapTap 账号标识与资料用于登录鉴权、识别云存档归属及在排行榜中展示昵称；存档快照与最高存活夜数用于跨设备云存档备份恢复及无尽模式排行榜排名展示。</p>
+      <p><strong>收集频次：</strong>仅在您主动点击登录、云存档同步、查看榜单或突破最高存活夜数触发上报时执行。</p>
+    </div>
+
+    <h3>5. 系统权限说明</h3>
+    <div class="card">
+      <p>Android 端仅声明以下两项非敏感网络权限：</p>
+      <ul>
+        <li><strong><code>INTERNET</code>（访问网络）：</strong>用于可选的 TapTap 登录、云存档同步、排行榜通信，以及用户主动点击打开网页版隐私政策。</li>
+        <li><strong><code>ACCESS_NETWORK_STATE</code>（获取网络状态）：</strong>用于在用户触发 TapTap 登录、云存档同步及排行榜请求前检测当前网络是否可用。</li>
+      </ul>
+      <p>本游戏已通过清单规则移除依赖库引入的存储读写权限（<code>READ_EXTERNAL_STORAGE</code>、<code>WRITE_EXTERNAL_STORAGE</code>）及定位前台服务，不申请相机、麦克风、定位、通讯录、相册、短信、日历、录音或电话状态权限。</p>
+    </div>
+
+    <h2>二、 第三方信息共享清单（第三方 SDK 目录）</h2>
+    <p>为实现可选的 TapTap 账号登录、云存档与排行榜功能，本游戏接入了以下第三方 SDK。在您阅读并同意本隐私政策前，游戏代码不会调用 TapSDK 业务初始化（<code>TapTapSdk.init</code>）。</p>
+    <div class="card">
+      <p><strong>SDK 名称：</strong>TapSDK（含 <code>tap-core</code>、<code>tap-common</code>、<code>tap-db</code>、<code>tap-db-api</code>、<code>tap-login</code>、<code>tap-login-api</code>、<code>tap-cloudsave</code>、<code>tap-leaderboard</code>、<code>tap-leaderboard-androidx</code>、<code>tap-leaderboard-api</code>、<code>tap-profile</code>、<code>tap-profile-androidx</code>、<code>tap-components-androidx</code>、<code>tap-compliance-api</code>、<code>tap-relation-api</code>、<code>tap-themislite</code>、<code>pictureselector</code>、<code>glide</code>）</p>
+      <p><strong>第三方名称：</strong>易玩（上海）网络科技有限公司</p>
+      <p><strong>收集信息类型：</strong>Android ID；GAID（仅在支持 Google Play 服务的设备上）；OAID（仅在设备系统及 SDK 环境支持时）；设备型号、操作系统版本及网络状态；用户主动触发登录、云存档或排行榜功能时收集 TapTap OpenID、UnionID、昵称、头像、存档快照与排行榜分数。</p>
+      <p><strong>功能用途：</strong>用于提供 TapTap 账号登录、云存档同步与无尽模式排行榜服务，以及设备识别与去重、账号安全风控、系统兼容性保障、服务故障排查和基础运行统计分析。</p>
+      <p><strong>收集频次：</strong>在用户同意本隐私政策后，于 SDK 初始化时读取设备与网络基础信息并缓存复用；账号与业务数据仅在用户主动触发登录、云存档或排行榜操作时收集。</p>
+      <p><strong>官方网址：</strong><a href="https://developer.taptap.cn/" target="_blank" rel="noopener">https://developer.taptap.cn/</a></p>
+      <p><strong>隐私政策协议链接：</strong><a href="https://developer.taptap.cn/docs/sdk/privacy/" target="_blank" rel="noopener">https://developer.taptap.cn/docs/sdk/privacy/</a></p>
+    </div>
+
+    <h2>三、 游戏数据存储、撤回同意与删除</h2>
+    <p>您的战役进度、无尽模式存档、蓝图阵型、图鉴统计以及音量和画质设置，默认保存在设备本地的应用沙盒目录中。若您主动上传云存档，存档副本将加密传输并存储于 TapTap 开发者服务（TDS）云端。</p>
+    <p>您可随时在游戏内 <strong>设置 → 隐私政策 → 撤回同意并退出</strong> 停用联网服务并退出 TapTap 账号，或通过下方联系方式申请删除云端存档与相关记录。当您卸载本游戏或清除应用数据时，本地存档将被一并清除；如未开启云存档，我们无法在服务器侧恢复本地数据。</p>
+
+    <h2>四、 未成年人保护</h2>
+    <p>本游戏无内购与付费功能。未成年人应在监护人指导下阅读本政策并决定是否使用可选的 TapTap 登录与云端功能。如监护人对未成年人信息保护有任何疑问，可通过下方联系方式联系我们处理。</p>
+
+    <h2>五、 隐私政策的变更</h2>
+    <p>若后续功能或数据处理范围发生变更，我们将在上线前更新本隐私政策，并在游戏内显著位置提示您重新阅读和确认。</p>
+
+    <h2>六、 联系我们</h2>
+    <p>如您对本隐私政策或游戏数据处理有任何疑问、意见或数据删除诉求，请通过以下方式联系开发者：</p>
     <ul>
       <li>联系邮箱：<strong>zero3276949006@gmail.com</strong></li>
     </ul>
 
     <footer>
-      《夜垒2》（Night Rampart）开发者保留对本隐私政策在法律允许范围内的解释权。
+      《夜垒2》（Night Rampart） · 铃音工作室 · 如有隐私或数据删除诉求，请通过上述邮箱联系开发者处理。
     </footer>
   </main>
 </body>
